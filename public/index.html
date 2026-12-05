@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🎓 Student Registration</h1>
+    <p>Register students and manage records</p>
+  </header>
+
+  <main class="layout">
+    <section class="card form-card">
+      <h2>New Student</h2>
+      <form id="studentForm" novalidate>
+        <label for="name">Student Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter full name" maxlength="100" required />
+
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob" required />
+
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject" required>
+          <option value="">-- Select subject --</option>
+          <option>Mathematics</option>
+          <option>Science</option>
+          <option>English</option>
+          <option>History</option>
+          <option>Computer Science</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary" id="saveBtn">Save</button>
+      </form>
+      <div id="message" class="message" role="alert" hidden></div>
+    </section>
+
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Student List <span id="count" class="badge">0</span></h2>
+        <button type="button" class="btn btn-secondary" id="csvBtn">⬇ Download CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Date of Birth</th>
+              <th>Subject</th>
+              <th>Created At</th>
+            </tr>
+          </thead>
+          <tbody id="studentBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
